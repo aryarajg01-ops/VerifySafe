@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'">
+<title>VerifySafe · Offline authenticator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#193638,#091418 65%);color:#eefafa;font:16px/1.5 system-ui;display:grid;place-items:center;min-height:100svh;padding:20px}
+main{width:min(100%,420px);min-width:0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-size:21px;font-weight:700}
+small,footer{font:12px monospace;color:#83eacc}
+section{background:#112429;border:1px solid #315053;border-radius:24px;padding:26px;margin:24px 0;box-shadow:0 20px 60px #0003}
+h1{font-size:22px;margin:0}
+p,footer{color:#a8c0c0;font-size:14px}
+button,input{width:100%;font:inherit;border-radius:12px;padding:13px;border:1px solid #36565b;color:inherit;background:#09191d;margin-top:10px}
+button{background:#86f6cc;color:#08221e;font-weight:650;cursor:pointer;border:none}
+button:hover{filter:brightness(1.1)}
+.secondary{color:#d5efeb;background:#223c42}
+output{display:block;text-align:center;font:bold clamp(30px,10vw,54px) monospace;letter-spacing:.04em;margin:26px 0}
+progress{width:100%;height:8px;accent-color:#86f6cc}
+#message{color:#ffd595;margin:0}
+</style>
+<main>
+<header>VerifySafe <small>● OFFLINE</small></header>
+<section>
+<form id="setup" autocomplete="off">
+<h1>Get a verification code</h1>
+<p>Enter the manual setup key from your account’s two-factor settings. It stays in this tab until you clear it or reload.</p>
+<label>Base32 setup key<input type="password" id="secret" autocomplete="off" spellcheck="false" maxlength="256" required></label>
+<button>Generate codes</button>
+<button type="button" class="secondary" id="demo">Try a temporary demo</button>
+</form>
+<div id="active" hidden>
+<div class="row"><h1 id="heading"></h1><small id="timer"></small></div>
+<output id="digits"></output>
+<progress max="30" id="bar" aria-label="Seconds remaining"></progress>
+<p id="hint"></p>
+<div class="row"><button id="copy">Copy code</button><button class="secondary" id="clear">Clear key</button></div>
+</div>
+<p role="alert" id="message"></p>
+</section>
+<footer>Device time <time id="clock"></time></footer>
+</main>
+<script src="totp.js"></script>
+<script src="app.js"></script>
+</html>
